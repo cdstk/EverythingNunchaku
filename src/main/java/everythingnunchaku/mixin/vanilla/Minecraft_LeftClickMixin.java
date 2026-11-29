@@ -34,7 +34,10 @@ public abstract class Minecraft_LeftClickMixin {
         ItemStack itemStack = this.player.getHeldItemMainhand();
         IBlockState blockState = this.world.getBlockState(blockpos);
 
-        this.everythingNunchaku$nunchakuClickedBlock = blockState.getBlockHardness(this.world, blockpos) != 0 && !itemStack.canHarvestBlock(blockState) && ForgeConfigProvider.isClientNunchaku(itemStack.getItem());
+        this.everythingNunchaku$nunchakuClickedBlock = blockState.getBlockHardness(this.world, blockpos) != 0
+                && !itemStack.canHarvestBlock(blockState)
+                && itemStack.getDestroySpeed(blockState) <= 1.0F
+                && ForgeConfigProvider.isClientNunchaku(itemStack.getItem());
 
         if(this.everythingNunchaku$nunchakuClickedBlock)
             ci.cancel();
