@@ -24,11 +24,11 @@ public abstract class ItemNunchaku_Mixin {
             at = @At(value = "MIXINEXTRAS:EXPRESSION")
     )
     private boolean everythingNunchaku_betterSurvivalItemNunchaku$1_applyOffhandSpin(boolean inMainhand, ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn){
-        if(ForgeConfigHandler.client.rlCombatOffhandNunchaku && entityIn == EverythingNunchaku.PROXY.getSinglePlayerEntity()){
+        if(ForgeConfigHandler.client.rlCombatOffhandNunchaku && entityIn == EverythingNunchaku.getSinglePlayerEntity()){
             if(inMainhand)
-                return EverythingNunchaku.PROXY.iskeyBindAttackKeyDown();
+                return EverythingNunchaku.iskeyBindAttackKeyDown();
             else if(entityIn.getHeldItemOffhand() == stack)
-                return EverythingNunchaku.PROXY.iskeyBindUseItemKeyDown();
+                return EverythingNunchaku.iskeyBindUseItemKeyDown();
         }
         return inMainhand;
     }

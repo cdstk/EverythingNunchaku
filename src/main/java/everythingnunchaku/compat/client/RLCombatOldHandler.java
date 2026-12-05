@@ -167,7 +167,7 @@ public abstract class RLCombatOldHandler {
         if(player.getHeldItemMainhand().getItem() instanceof ItemShield) return;
 
         INunchakuCombo cap = player.getCapability(NunchakuComboProvider.NUNCHAKUCOMBO_CAP, null);
-        if(isClientNunchakuOffhand(player.getHeldItemOffhand().getItem()) && EverythingNunchaku.PROXY.iskeyBindUseItemKeyDown()) {
+        if(isClientNunchakuOffhand(player.getHeldItemOffhand().getItem()) && EverythingNunchaku.iskeyBindUseItemKeyDown()) {
             if(cap != null && !cap.isSpinning() && ForgeConfigHandler.client.rlCombatOffhandNunchaku) {//Don't spam packets if we're already spinning
                 BetterSurvivalPacketHandler.NETWORK.sendToServer(new MessageNunchakuSpinClient(true));
                 cap.setSpinning(true);

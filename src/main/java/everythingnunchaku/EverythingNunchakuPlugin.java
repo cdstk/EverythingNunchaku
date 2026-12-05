@@ -1,6 +1,5 @@
 package everythingnunchaku;
 
-import fermiumbooter.FermiumRegistryAPI;
 import net.minecraftforge.fml.relauncher.CoreModManager;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import org.apache.commons.lang3.StringUtils;
@@ -12,7 +11,7 @@ import java.util.Map;
 public class EverythingNunchakuPlugin implements IFMLLoadingPlugin {
 
 	public EverythingNunchakuPlugin() {
-		FermiumRegistryAPI.enqueueMixin(true, "mixins.everythingnunchaku.bettersurvival.json", () -> FermiumRegistryAPI.isModPresent("mujmajnkraftsbettersurvival"));
+
 	}
 
 	@Override

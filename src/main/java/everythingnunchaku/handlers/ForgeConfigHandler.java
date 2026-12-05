@@ -22,6 +22,12 @@ public class ForgeConfigHandler {
 	@MixinConfig(name = EverythingNunchaku.MODID)
 	public static class MixinToggleConfig {
 
+		@Config.Name("Everything Nunchaku (Better Survival)")
+		@Config.RequiresMcRestart
+		// No Mixin Compat, handled by this mod's entire dependency
+		@MixinConfig.MixinToggle(defaultValue = true, lateMixin = "mixins.everythingnunchaku.bettersurvival.json")
+		public boolean everythingNunchaku = true;
+
 		@Config.Comment({
 				"Similar to RLCombat Offhand, don't trigger an attack cooldown reset when clicking a block.",
 				"Instant break and block harvesting items will still break blocks and reset attack cooldowns."
