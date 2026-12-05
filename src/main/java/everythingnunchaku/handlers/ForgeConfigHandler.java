@@ -19,6 +19,47 @@ public class ForgeConfigHandler {
 	@Config.Name("Mixin Toggles")
 	public static final MixinToggleConfig mixin = new MixinToggleConfig();
 
+	@Config.Comment("Whiffed Block Aim Tracker")
+	@Config.Name("Aim Tracker")
+	public static final AimTrackerConfig aimTrack = new AimTrackerConfig();
+
+	public static class AimTrackerConfig {
+
+		@Config.Comment({
+				"Instant break, block harvesting items, and clicking Tile Entities will still break blocks and reset attack cooldowns.",
+				"    This config toggles the behavior without needing a game restart unlike prior version's Mixin Toggle"
+		})
+		@Config.Name("Automatic Whiff Protection")
+		public boolean enableWhiffProtection = true;
+
+		@Config.Comment({
+				"When aim has been steady on a block for long enough, treat the click as a deliberate \"I want to break blocks\".",
+				"    This is affected by RLCombat Animation Camera Movement"
+		})
+		@Config.Name("Still Aim Override")
+		public boolean stillAimOverride = true;
+
+		@Config.Comment("Intent Timer: number of ticks your aim must be steady on a block before the block counts as deliberately focused.")
+		@Config.Name("Still Aim Override - Still Ticks")
+		public int stillAimTicks = 1;
+
+		@Config.Comment("Camera rotation change (in degrees) per tick at or below which your aim counts as 'steady'. A lower number means the mouse must move less.")
+		@Config.Name("Still Aim Override - Threshold (degrees/tick)")
+		public float stillAimAngle = 0.2F;
+
+		@Config.Comment("Sneaking treats the click as a deliberate \"I want to break blocks\".")
+		@Config.Name("Sneak Override")
+		public boolean sneakOverride = false;
+
+		@Config.Comment("Double-Click treats the click as a deliberate \"I want to break blocks\".")
+		@Config.Name("Double-Click Override")
+		public boolean doubleClickOverride = true;
+
+		@Config.Comment("Maximum ticks between two melee attack clicks on the same block to count as a double-click override.")
+		@Config.Name("Double-Click Override - Tick Window")
+		public int doubleClickTicks = 10;
+	}
+
 	@MixinConfig(name = EverythingNunchaku.MODID)
 	public static class MixinToggleConfig {
 
@@ -30,7 +71,7 @@ public class ForgeConfigHandler {
 
 		@Config.Comment({
 				"Similar to RLCombat Offhand, don't trigger an attack cooldown reset when clicking a block.",
-				"Instant break and block harvesting items will still break blocks and reset attack cooldowns."
+				"    Configure within the \"Aim Tracker\" config"
 		})
 		@Config.Name("Cancel Whiffed Block Clicks (Vanilla)")
 		@Config.RequiresMcRestart

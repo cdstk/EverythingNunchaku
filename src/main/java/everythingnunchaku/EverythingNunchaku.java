@@ -3,6 +3,8 @@ package everythingnunchaku;
 import everythingnunchaku.compat.ModLoadedUtil;
 import everythingnunchaku.compat.client.RLCombatHandler;
 import everythingnunchaku.compat.client.RLCombatOldHandler;
+import everythingnunchaku.handlers.AimTracker;
+import everythingnunchaku.handlers.ForgeConfigHandler;
 import everythingnunchaku.handlers.ForgeConfigProvider;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
@@ -36,7 +38,8 @@ public class EverythingNunchaku {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        EverythingNunchaku.PROXY.init();
+        if(ForgeConfigHandler.mixin.vanillaNoBlockClick) MinecraftForge.EVENT_BUS.register(AimTracker.class);
+
         if(ModLoadedUtil.rlCombat.isLoaded()) {
             if(ModLoadedUtil.versionInRange(ModLoadedUtil.rlCombat, ModLoadedUtil.RLCOMBAT_VERSION)) {
                 MinecraftForge.EVENT_BUS.register(RLCombatHandler.class);

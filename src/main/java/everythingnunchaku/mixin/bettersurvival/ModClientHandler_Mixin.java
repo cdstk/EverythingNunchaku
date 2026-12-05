@@ -1,7 +1,5 @@
 package everythingnunchaku.mixin.bettersurvival;
 
-import bettercombat.mod.util.ConfigurationHandler;
-import bettercombat.mod.util.ReachFixUtil;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
